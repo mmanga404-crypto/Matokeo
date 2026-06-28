@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mfumo wa Matokeo ya Mtihani</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #eef2f7; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 1200px; width: 100%; background: white; border-radius: 24px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+        h1 { color: #0b2b4a; border-bottom: 3px solid #e6edf5; padding-bottom: 18px; margin-bottom: 25px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        h1 small { font-size: 0.9rem; font-weight: 400; color: #5a6f8a; }
+
+        /* Layout */
+        .row { display: flex; flex-wrap: wrap; gap: 25px; }
+        .col { flex: 1; min-width: 280px; }
+
+        /* Cards */
+        .card { background: #f9fbfd; border-radius: 16px; padding: 22px; border: 1px solid #e2e9f2; margin-bottom: 20px; }
+        .card-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 14px; color: #0b2b4a; }
+
+        /* Form */
+        label { font-weight: 500; display: block; margin: 10px 0 4px; font-size: 0.9rem; color: #2c3e5c; }
+        input, select { width: 100%; padding: 10px 14px; border: 2px solid #dce4ed; border-radius: 10px; font-size: 0.95rem; transition: 0.2s; }
+        input:focus, select:focus { border-color: #2563eb; outline: none; box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn { padding: 10px 24px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.15s; font-size: 0.95rem; }
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.25); }
+        .btn-success { background: #16a34a; color: white; }
+        .btn-success:hover { background: #15803d; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline { background: transparent; border: 2px solid #dce4ed; color: #2c3e5c; }
+        .btn-outline:hover { background: #f1f5f9; }
+        .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+        .mt-2 { margin-top: 14px; }
+        .flex { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #e2e9f2; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: #f1f6fc; text-align: left; padding: 12px 14px; font-weight: 600; color: #1e2f4a; }
+        td { padding: 10px 14px; border-bottom: 1px solid #edf2f8; }
+        tr:hover td { background: #f8fafc; }
+        .badge { display: inline-block; padding: 3px 12px; border-radius: 30px; font-weight: 600; font-size: 0.75rem; }
+        .badge-a { background: #d1fae5; color: #065f46; }
+        .badge-b { background: #dbeafe; color: #1e40af; }
+        .badge-c { background: #fef3c7; color: #92400e; }
+        .badge-d { background: #fee2e2; color: #991b1b; }
+        .badge-f { background: #fecaca; color: #7f1d1d; }
+        .badge-class { background: #e6edf5; color: #1e2f4a; }
+
+        /* Report Card */
+        .report-card { background: #ffffff; border: 2px solid #2563eb; border-radius: 18px; padding: 28px; margin-top: 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+        .report-header { display: flex; justify-content: space-between; flex-wrap: wrap; border-bottom: 2px dashed #dce4ed; padding-bottom: 14px; margin-bottom: 16px; }
+        .report-header h2 { color: #0b2b4a; }
+        .report-meta { display: flex; gap: 24px; flex-wrap: wrap; background: #f8fafc; padding: 10px 18px; border-radius: 12px; }
+        .report-meta span strong { font-weight: 700; }
+        .subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; margin: 16px 0; }
+        .subj-item { display: flex; justify-content: space-between; padding: 6px 10px; background: #f9fbfd; border-radius: 8px; border: 1px solid #edf2f8; }
+        .subj-item .sname { font-weight: 500; color: #1e2f4a; }
+        .subj-item .sgrade { font-weight: 700; }
+        .print-btn { margin-top: 16px; }
+
+        .empty { color: #6b7f9a; text-align: center; padding: 30px 0; font-style: italic; }
+        .filter-bar { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+        .filter-bar .btn { padding: 8px 18px; }
+        .active-filter { background: #2563eb; color: white !important; border-color: #2563eb; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 10px; }
+            .no-print { display: none !important; }
+            .report-card { border: 1px solid #ccc; box-shadow: none; }
+            .subj-item { background: #f9f9f9; }
+        }
+        @media (max-width: 600px) {
+            .input-group { grid-template-columns: 1fr; }
+            .container { padding: 16px; }
+            .report-header { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1>📋 Mfumo wa Matokeo <small>Darasa la 1A &amp; 1B</small></h1>
+
+    <!-- Row: Form + Table -->
+    <div class="row">
+        <!-- LEFT COL: Add Student -->
+        <div class="col no-print">
+            <div class="card">
+                <div class="card-title">➕ Ingiza Mwanafunzi Mpya</div>
+                <label>Jina Kamili</label>
+                <input type="text" id="studentName" placeholder="Mfano: Aisha Juma" />
+
+                <label>Darasa</label>
+                <select id="classSelect">
+                    <option value="Form 1A">Form 1A</option>
+                    <option value="Form 1B">Form 1B</option>
+                </select>
+
+                <div class="input-group">
+                    <div><label>Kiswahili</label><input type="number" id="s0" min="0" max="100" value="50" /></div>
+                    <div><label>English</label><input type="number" id="s1" min="0" max="100" value="50" /></div>
+                    <div><label>Geography</label><input type="number" id="s2" min="0" max="100" value="50" /></div>
+                    <div><label>EDK</label><input type="number" id="s3" min="0" max="100" value="50" /></div>
+                    <div><label>Mathematics</label><input type="number" id="s4" min="0" max="100" value="50" /></div>
+                    <div><label>History</label><input type="number" id="s5" min="0" max="100" value="50" /></div>
+                    <div><label>Arabic</label><input type="number" id="s6" min="0" max="100" value="50" /></div>
+                    <div><label>Business</label><input type="number" id="s7" min="0" max="100" value="50" /></div>
+                    <div><label>HTM</label><input type="number" id="s8" min="0" max="100" value="50" /></div>
+                </div>
+
+                <button class="btn btn-success mt-2" onclick="addStudent()">💾 Hifadhi Mwanafunzi</button>
+                <button class="btn btn-outline mt-2" onclick="clearForm()">🗑️ Futa Fomu</button>
+            </div>
+
+            <div class="card no-print">
+                <div class="card-title">⚙️ Chagua</div>
+                <button class="btn btn-danger" onclick="deleteAll()">🗑️ Futa Wanafunzi Wote</button>
+                <button class="btn btn-outline" onclick="loadSampleData()" style="margin-left:8px;">📥 Weka Data ya Mfano</button>
+            </div>
+        </div>
+
+        <!-- RIGHT COL: Table & Report -->
+        <div class="col" style="flex:2;">
+            <div class="filter-bar no-print">
+                <button class="btn btn-primary active-filter" data-filter="All" onclick="setFilter('All', this)">📋 Wote</button>
+                <button class="btn btn-outline" data-filter="Form 1A" onclick="setFilter('Form 1A', this)">📘 Form 1A</button>
+                <button class="btn btn-outline" data-filter="Form 1B" onclick="setFilter('Form 1B', this)">📗 Form 1B</button>
+                <input type="text" id="searchBox" placeholder="🔍 Tafuta jina..." onkeyup="filterTable()" style="flex:1; min-width:140px; padding:8px 14px;" />
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Jina</th><th>Darasa</th><th>Jumla</th><th>Wastani</th><th>Nafasi</th><th class="no-print">Tazama</th></tr></thead>
+                    <tbody id="studentTableBody"><tr><td colspan="7" class="empty">Hakuna wanafunzi. Ingiza mwanafunzi au bonyeza "Weka Data ya Mfano".</td></tr></tbody>
+                </table>
+            </div>
+
+            <!-- Report Card -->
+            <div id="reportContainer">
+                <div class="empty" style="padding:20px;">👤 Chagua mwanafunzi kutoka jedwali ili kuona ripoti kamili.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================== CONSTANTS ========================
+    const SUBJECTS = ["Kiswahili","English","Geography","EDK","Mathematics","History","Arabic","Business","HTM"];
+    function getGrade(s) {
+        if (s >= 75) return 'A';
+        if (s >= 65) return 'B';
+        if (s >= 45) return 'C';
+        if (s >= 30) return 'D';
+        return 'F';
+    }
+    function gradeClass(g) { return `badge-${g.toLowerCase()}`; }
+
+    // ======================== DATA STORE ========================
+    let students = [];
+    let currentFilter = "All";
+    let selectedStudent = null;
+
+    // Load from localStorage
+    function loadData() {
+        const raw = localStorage.getItem('examData');
+        if (raw) {
+            try { students = JSON.parse(raw); }
+            catch(e) { students = []; }
+        } else {
+            students = [];
+        }
+        // Rebuild class instances (plain objects are fine)
+        renderAll();
+    }
+
+    function saveData() {
+        localStorage.setItem('examData', JSON.stringify(students));
+    }
+
+    // ======================== CORE ========================
+    function calculateRanks() {
+        const sorted = [...students].sort((a,b) => (b.total||0) - (a.total||0));
+        sorted.forEach((s, i) => s.rank = i + 1);
+    }
+
+    function getStudentScoresFromForm() {
+        const ids = ['s0','s1','s2','s3','s4','s5','s6','s7','s8'];
+        const scores = {};
+        for (let i=0; i<ids.length; i++) {
+            const val = parseInt(document.getElementById(ids[i]).value);
+            scores[SUBJECTS[i]] = isNaN(val) ? 0 : Math.min(100, Math.max(0, val));
+        }
+        return scores;
+    }
+
+    function addStudent() {
+        const name = document.getElementById('studentName').value.trim();
+        const cls = document.getElementById('classSelect').value;
+        if (!name) { alert('Tafadhali ingiza jina la mwanafunzi.'); return; }
+        if (students.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+            alert(`Mwanafunzi "${name}" tayari yupo. Tafadhali tumia jina tofauti.`);
+            return;
+        }
+        const scores = getStudentScoresFromForm();
+        const total = Object.values(scores).reduce((a,b) => a+b, 0);
+        const average = parseFloat((total / SUBJECTS.length).toFixed(2));
+        const grades = {};
+        for (const [k,v] of Object.entries(scores)) grades[k] = getGrade(v);
+
+        const student = { name, className: cls, scores, grades, total, average, rank: 0 };
+        students.push(student);
+        calculateRanks();
+        saveData();
+        renderAll();
+        clearForm();
+        alert(`✅ ${name} ameongezwa!`);
+    }
+
+    function deleteStudent(name) {
+        if (!confirm(`Je, unataka kumfuta ${name}?`)) return;
+        students = students.filter(s => s.name !== name);
+        calculateRanks();
+        saveData();
+        renderAll();
+        if (selectedStudent && selectedStudent.name === name) clearReport();
+    }
+
+    function deleteAll() {
+        if (!confirm('Je, una uhakika unataka kufuta wanafunzi WOTE?')) return;
+        students = [];
+        saveData();
+        renderAll();
+        clearReport();
+    }
+
+    function clearForm() {
+        document.getElementById('studentName').value = '';
+        for (let i=0; i<9; i++) document.getElementById('s'+i).value = '50';
+    }
+
+    // ======================== FILTER & SEARCH ========================
+    function setFilter(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-bar .btn').forEach(b => b.classList.remove('active-filter', 'btn-primary'));
+        if (btn) {
+            btn.classList.add('active-filter', 'btn-primary');
+            btn.classList.remove('btn-outline');
+        }
+        filterTable();
+    }
+
+    function filterTable() {
+        const search = document.getElementById('searchBox').value.trim().toLowerCase();
+        const filtered = students.filter(s => {
+            const matchFilter = (currentFilter === 'All' || s.className === currentFilter);
+            const matchSearch = s.name.toLowerCase().includes(search);
+            return matchFilter && matchSearch;
+        });
+        renderTable(filtered);
+        // If selected student is not in filtered view, clear report
+        if (selectedStudent && !filtered.some(s => s.name === selectedStudent.name)) {
+            clearReport();
+        }
+        updateStats(filtered);
+    }
+
+    // ======================== RENDER ========================
+    function renderTable(list) {
+        const tbody = document.getElementById('studentTableBody');
+        if (!list || list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" class="empty">Hakuna wanafunzi wanaolingana.</td></tr>`;
+            return;
+        }
+        let html = '';
+        list.forEach((s, idx) => {
+            const rank = s.rank || '-';
+            html += `<tr>
+                <td>${idx+1}</td>
+                <td><strong>${s.name}</strong></td>
+                <td><span class="badge badge-class">${s.className}</span></td>
+                <td>${s.total}</td>
+                <td>${s.average}</td>
+                <td>#${rank}</td>
+                <td class="no-print">
+                    <button class="btn btn-primary btn-sm" onclick="viewReport('${s.name}')">📄</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.name}')">✕</button>
+                </td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function updateStats(list) {
+        // Just update top scorer if list has items
+        const top = list && list.length > 0 ? list.reduce((a,b) => a.total > b.total ? a : b) : null;
+        // We don't have stats bar in this version, but we keep for future.
+    }
+
+    function viewReport(name) {
+        const student = students.find(s => s.name === name);
+        if (!student) return;
+        selectedStudent = student;
+        renderReport(student);
+        // Highlight row? skip for simplicity.
+    }
+
+    function renderReport(s) {
+        const container = document.getElementById('reportContainer');
+        let subjHtml = '';
+        for (const sub of SUBJECTS) {
+            const score = s.scores[sub] ?? '—';
+            const grade = s.grades[sub] ?? '—';
+            subjHtml += `
+                <div class="subj-item">
+                    <span class="sname">${sub}</span>
+                    <span class="sgrade">${score}  <span class="badge ${gradeClass(grade)}">${grade}</span></span>
+                </div>
+            `;
+        }
+
+        container.innerHTML = `
+            <div class="report-card" id="printableReport">
+                <div class="report-header">
+                    <h2>📄 ${s.name}</h2>
+                    <div class="report-meta">
+                        <span><strong>Darasa:</strong> ${s.className}</span>
+                        <span><strong>Nafasi:</strong> #${s.rank} kati ya ${students.length}</span>
+                        <span><strong>Jumla:</strong> ${s.total}</span>
+                        <span><strong>Wastani:</strong> ${s.average}</span>
+                    </div>
+                </div>
+                <div class="subj-grid">${subjHtml}</div>
+                <div class="flex no-print print-btn">
+                    <button class="btn btn-primary" onclick="printReport()">🖨️ Chapisha Ripoti</button>
+                </div>
+            </div>
+        `;
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function printReport() {
+        const content = document.getElementById('printableReport');
+        if (!content) return;
+        const win = window.open('', '_blank');
+        win.document.write(`
+            <html><head><title>Ripoti - ${selectedStudent?.name || 'Mwanafunzi'}</title>
+            <style>${document.querySelector('style').innerHTML}</style>
+            <style>body { padding: 20px; background: white; } .no-print { display: none; } .report-card { border: 1px solid #ccc; }</style>
+            </head><body>${content.outerHTML}</body></html>
+        `);
+        win.document.close();
+        win.print();
+    }
+
+    function clearReport() {
+        selectedStudent = null;
+        document.getElementById('reportContainer').innerHTML = `<div class="empty" style="padding:20px;">👤 Chagua mwanafunzi kutoka jedwali ili kuona ripoti kamili.</div>`;
+    }
+
+    function renderAll() {
+        calculateRanks();
+        filterTable(); // applies current filter & search
+        saveData();
+    }
+
+    // ======================== SAMPLE DATA ========================
+    function loadSampleData() {
+        if (students.length > 0) {
+            if (!confirm('Hii itaongeza data ya mfano. Je, unaendelea?')) return;
+        }
+        const namesA = ["Aisha Juma","Baraka Mushi","Catherine Lema","David Kato","Ester Nyoni"];
+        const namesB = ["Frank Tindwa","Grace Mwanga","Hassan Rashid","Irene Kessi","James Mushi"];
+        const newStudents = [];
+        for (const n of namesA) {
+            const scores = {};
+            for (const sub of SUBJECTS) scores[sub] = Math.floor(Math.random() * 70) + 25;
+            const total = Object.values(scores).reduce((a,b) => a+b, 0);
+            const avg = parseFloat((total / SUBJECTS.length).toFixed(2));
+            const grades = {};
+            for (const [k,v] of Object.entries(scores)) grades[k] = getGrade(v);
+            newStudents.push({ name:n, className:"Form 1A", scores, grades, total, average:avg, rank:0 });
+        }
+        for (const n of namesB) {
+            const scores = {};
+            for (const sub of SUBJECTS) scores[sub] = Math.floor(Math.random() * 70) + 25;
+            const total = Object.values(scores).reduce((a,b) => a+b, 0);
+            const avg = parseFloat((total / SUBJECTS.length).toFixed(2));
+            const grades = {};
+            for (const [k,v] of Object.entries(scores)) grades[k] = getGrade(v);
+            newStudents.push({ name:n, className:"Form 1B", scores, grades, total, average:avg, rank:0 });
+        }
+        students = students.concat(newStudents);
+        renderAll();
+        clearReport();
+        alert('✅ Data ya mfano imeongezwa!');
+    }
+
+    // ======================== INIT ========================
+    loadData();
+    // Set default filter button
+    document.querySelector('.filter-bar .btn-primary')?.classList.add('active-filter');
+
+    // Enter key on search triggers filter
+    document.getElementById('searchBox').addEventListener('keyup', filterTable);
+</script>
+</body>
+</html>
